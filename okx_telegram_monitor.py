@@ -533,7 +533,7 @@ def _compact_bot_row(name,root,now):
     if occupied>cap:
         raise ValueError('grid over capacity')
     coin=str(cfg.get('instrument') or '').split('-')[0]
-    if not re.fullmatch(r'[A-Z0-9]{2,20}',coin):
+    if not re.fullmatch(r'[A-Z0-9]{1,20}',coin):
         raise ValueError('invalid coin')
     from decimal import localcontext
     net=values['total_pnl'];grid=values['grid_profit']

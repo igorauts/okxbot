@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.7.91 — published 2026-11-28 UTC — Single-character ticker support
+
+- Allow one-character base symbols in contract validation, observer provisioning, legacy report headers and Telegram compact status; preserve upper bounds and all other rules.
+- Engine dependency identity changes; preserve all published engine history. No strategy, quota, Reader, Funding or state schema changes.
+
 ## v0.7.90 — 2026-11-27 UTC — Ephemeral governor and Reader cleanup
 
 - Remove synchronous fsync only from the common ephemeral quota/FIFO writer; preserve flock, paths, schema, shared quotas and durable trading state. Boot-time quarantine guards valid stale persisted quota; mixed legacy deployment requires two shared, verified prefix/Reader early-boot barriers (no per-instance drop-ins).

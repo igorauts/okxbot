@@ -1348,7 +1348,7 @@ def cmd_clone(source_name, new_name):
 # publish the same complete human-readable report in their systemd journal.
 # The journal adapter exists for backwards compatibility and is never allowed
 # to start a trading engine, use API credentials, or alter trading state.
-_STATS_HEADER = re.compile(r'^\[.+?\] 📊 OKX ([A-Z0-9]{2,32}) GRID STATISTICS\s*$')
+_STATS_HEADER = re.compile(r'^\[.+?\] 📊 OKX ([A-Z0-9]{1,32}) GRID STATISTICS\s*$')
 _STATS_DONE = 'Все закрытые циклы сопоставлены'
 _STATS_MAX_AGE = 900  # background reports every 600s + margin
 

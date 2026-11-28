@@ -2,7 +2,7 @@
 from decimal import Decimal, InvalidOperation
 import re
 
-INSTRUMENT_RE = re.compile(r'^[A-Z0-9]{2,32}-USDT-SWAP$')
+INSTRUMENT_RE = re.compile(r'^[A-Z0-9]{1,32}-USDT-SWAP$')
 
 
 def base_coin(inst_id):

@@ -103,7 +103,7 @@ class FirstStart(unittest.TestCase):
                     out=report.getvalue();self.audits.append(out)
                     self.assertTrue(audit_output_complete(0,out),out)
                     self.assertIn('GRID PROFIT:               +$0.00000000',out)
-                    self.assertIn('Открытая позиция:         0.00000000 BIGTIME',out)
+                    self.assertIn('Открытая позиция:         0.00000000 '+self.ctx['coin'],out)
                     self.assertIn('✅ Все закрытые циклы сопоставлены.',out)
                     self.assertFalse(e.DATA.exists(),'audit must not fabricate trading state')
             return e
@@ -128,7 +128,7 @@ class FirstStart(unittest.TestCase):
 
     def create(self,answer='no'):
         with patch('builtins.input',return_value=answer):manager.cmd_new(None)
-        root=manager.bot_path(manager.find_entry('bigtimefresh')[1]);self.assertTrue(verify_instance(root,ROOT))
+        root=manager.bot_path(manager.find_entry(self.ctx['name'])[1]);self.assertTrue(verify_instance(root,ROOT))
         self.assert_partial_policy(root)
         return root
 

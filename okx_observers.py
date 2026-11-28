@@ -71,7 +71,7 @@ def supports_unstarted_current(root,service,source,base=Path('/root/okx')):
                 or not state.is_dir() or state.is_symlink()
                 or any(state.iterdir())):
             return False
-        if not re.fullmatch(r'[A-Z0-9]{2,32}-USDT-SWAP',str(cfg.get('instrument',''))):
+        if not re.fullmatch(r'[A-Z0-9]{1,32}-USDT-SWAP',str(cfg.get('instrument',''))):
             return False
         installed=resolved/'okx_bot.py'
         expected=Path(source)/'okx_bot.py'

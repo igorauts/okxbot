@@ -209,3 +209,6 @@ python3 -B -m unittest tests.test_dead_code_cleanup_v0788 -v
 
 # Unified read-only financial consumers, exact generation and golden values.
 python3 -B -m unittest tests.test_r6_maintenance -v
+
+# Single-character ticker end-to-end regressions.
+python3 -B -m unittest tests.test_single_character_ticker_v0791 -v
