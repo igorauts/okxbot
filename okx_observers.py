@@ -157,6 +157,9 @@ def provision_observers(root,service,source,systemd_dir=Path('/etc/systemd/syste
             ['systemctl','is-active','--quiet',unit],capture_output=True,timeout=8).returncode==0
     if active_fn(service+'.service'):
         raise RuntimeError('Provisioning only permitted before new trading service starts')
+    from okx_panic_cleanup import confirmed_terminal
+    if confirmed_terminal(root) is not None:
+        raise RuntimeError('Refuse observer provisioning for terminal instance')
     # Validate entire plan BEFORE changes.
     planned=[]
     for kind in PROVISION_KINDS:
@@ -214,6 +217,10 @@ def monitor_action(root,service,kind,action,source,systemd_dir=Path('/etc/system
         return
     if action not in ('on','off'):
         raise ValueError('Invalid observer command')
+    if action=='on':
+        from okx_panic_cleanup import confirmed_terminal
+        if confirmed_terminal(root) is not None:
+            raise RuntimeError('Refuse observer enable for terminal instance')
     _collision_guard(service,control_kind,systemd_dir,active_fn)
     if not target.is_file() or target.is_symlink():
         raise RuntimeError('Versionless observer unit not installed')

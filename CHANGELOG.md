@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.7.92 — LIVE maintenance 2026-12-01 UTC — Terminal observer lifecycle
+
+- Recognize Combined Observer and legacy pair on confirmed PANIC_DONE/RETIRED, persist terminal start guards, disable autostart and queue nonblocking stop from ExecStopPost.
+- Refuse observer start/enable/provision for proven terminal instances; preserve RUN/PAUSE/SOFT and recovery semantics. Update rollout observer check.
+- Engine and all its dependency pins unchanged. LIVE shared installation and postflight PASS: 8 changed files, 9 active bots, 20 protected service identities unchanged, 11 existing terminal guards unchanged. No service restart.
+- RC3: accept systemd 259 omitted empty stop-command properties only; preserve all other strict ownership/dependency checks.
+
 ## v0.7.91 — published 2026-11-28 UTC — Single-character ticker support
 
 - Allow one-character base symbols in contract validation, observer provisioning, legacy report headers and Telegram compact status; preserve upper bounds and all other rules.

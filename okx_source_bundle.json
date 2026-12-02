@@ -26,7 +26,7 @@
   ],
   "engine_version": "0.7.91",
   "files": {
-    "engine_manifest.json": "554172bc5c54816e782c23d2fb970c4ca6958f058901df0b4ba52631d3e52463",
+    "engine_manifest.json": "8d37f2676fadf2b8fbbf426b6b4651bf03a8585dddb29af5201dba485209e588",
     "okx_accounting.py": "3773dffc5f70d88a7cf90e664807236fa35f322d8bb78668be4cef9594531d2c",
     "okx_api.py": "cf0dda4ee158d1cbb30ba1c537160b3cd4e5dfdf690284365aa69e1385e1a0ea",
     "okx_bot.py": "42c5ba3d405a0ad046554e756b29a30abb92f774510908ab00d99383a4a1f593",
@@ -37,7 +37,7 @@
     "okx_idle_reconcile.py": "bcc30292ca972ad1f3a6f56c3328db7110a3482629913a392be725939dfc84a0",
     "okx_latency.py": "bc35caaec1b306953cc2e654e131742189697306083474e2acec9c6a1229c777",
     "okx_latency_rollup.py": "1150b15aa18cc221e32c767c2cf93768690a65fec986e1288896c65b6d1a4c6e",
-    "okx_manager_version.py": "610596b68fb8058f697e95c87747b8affa6519c7f7b6299d2640c920422298c1",
+    "okx_manager_version.py": "39f8153ff8fc2e9312ac2f7361666cb995ad0a2cf8061288eee5ebb7b1d05af0",
     "okx_position_reader_client.py": "b870188b0e42d04c780ea82c2942931317bb8cda8587fcf1924cd46f468f2ae6",
     "okx_position_reader_core.py": "ae6795a3ddbb88c2a6fb08ccef14eea7d376b33c6bc182ea41b6642235098cce",
     "okx_positions_fifo.py": "cfac8ff462287d6e1853b5005ab45421a76690e1d6c2f407d1996626e47a3c08",
@@ -57,9 +57,9 @@
     "okxbot.py": "e13d788afc587e0872f7825388c1e042a46c053e8fc4ddd61944d4534f5ab60a",
     "requirements.txt": "769713e3bf1092a3392790b05318eca3e983605e503a700d47d9481c4cbb67d7"
   },
-  "provenance": "published v0.7.90 code identity; v0.7.91 offline review",
-  "release_version": "0.7.91",
+  "provenance": "verified published 0.7.91 ZIP SHA256 d67eb0aca25633d6f1ceb04c76a6aca97d2a2a8ba2579d5cbd7c0c07c7844438; OFFLINE candidate",
+  "release_version": "0.7.92",
   "schema": 1,
-  "scope": "Single-character ticker support; no LIVE authorization",
+  "scope": "Terminal observer lifecycle maintenance; no LIVE authorization",
   "state_schema": 1
 }

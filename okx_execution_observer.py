@@ -510,6 +510,13 @@ class Observer:
 
 
 def run(root,service,mode):
+    # A terminal instance must not recreate diagnostic files or a journal
+    # follower even if a stale enable link or external restart survives.
+    from okx_panic_cleanup import confirmed_terminal
+    phase=confirmed_terminal(root)
+    if phase is not None:
+        print('OBSERVER TERMINAL START SKIPPED:',service,phase,flush=True)
+        return
     observers = ([Observer(root,service,'burst'), Observer(root,service,'execution')]
                  if mode == 'combined' else [Observer(root,service,mode)])
     proc = None

@@ -52,7 +52,7 @@
     "okx_position_reader_service.py": "okx_position_reader_service.py",
     "okx_position_reader_watchdog.py": "okx_position_reader_watchdog.py"
   },
-  "release_version": "0.7.91",
+  "release_version": "0.7.92",
   "retire_shared": {
     "BUNDLE_SHA256.json": "ee3b19907ef9810f75f3a05480f4a90b2416a733b0cf264c0c02b84fa5ef20fa",
     "build_release_zip.py": "51dd3cb3a35c2797a8bc526ffc793a4c72f2c0e5bb73b42016ea572b3042d6ac",

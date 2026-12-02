@@ -212,3 +212,6 @@ python3 -B -m unittest tests.test_r6_maintenance -v
 
 # Single-character ticker end-to-end regressions.
 python3 -B -m unittest tests.test_single_character_ticker_v0791 -v
+
+# Terminal observer lifecycle; OFFLINE mocked systemd only.
+python3 -B -m unittest tests.test_terminal_observer_lifecycle -v

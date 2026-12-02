@@ -341,6 +341,7 @@ if not result:
                  patch.object(upgrade.sys,'argv',argv), \
                  patch.object(upgrade.os,'geteuid',return_value=0), \
                  patch.object(upgrade,'LOCK',Path(self.tmp.name)/'upgrade.lock'), \
+                 patch('okx_manager_version.RELEASE_KIND','engine'), \
                  patch.object(upgrade,'stage_check') as attest, \
                  patch.object(upgrade,'verify_quota_boot_barriers',side_effect=RuntimeError('barrier not effective')) as verify, \
                  patch.object(upgrade,handler) as mutate:
@@ -357,6 +358,7 @@ if not result:
         argv=['upgrader','bot','--bot','active','--stage',str(root),'--package','unused.zip','--sha256','0'*64,'--from-engine',old,'--confirm-live-stop']
         with patch.object(upgrade.sys,'argv',argv),patch.object(upgrade.os,'geteuid',return_value=0), \
              patch.object(upgrade,'LOCK',Path(self.tmp.name)/'upgrade.lock'),patch.object(upgrade,'stage_check'), \
+             patch('okx_manager_version.RELEASE_KIND','engine'), \
              patch.object(upgrade,'verify_quota_boot_barriers'),patch.object(upgrade,'upgrade_bot') as mutate, \
              patch.object(upgrade,'verify_telegram_after_shared',side_effect=RuntimeError('Telegram must load')):
             with self.assertRaisesRegex(RuntimeError,'Telegram must load'):upgrade.main()

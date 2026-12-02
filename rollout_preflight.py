@@ -92,6 +92,24 @@ def state_risk(st):
             return 'aggregate MARKET exit still unresolved'
     return None
 
+def observer_preflight(bot):
+    # Current provisioning uses combined. Retain the exact legacy pair only
+    # when no combined unit is installed; do not hide a broken combined unit.
+    prefix='observer-okx-grid-'+bot+'-'
+    unit=prefix+'combined.service'
+    directory=Path('/etc/systemd/system')
+    path=directory/unit
+    kinds=('combined',) if path.exists() or path.is_symlink() else ('execution','burst')
+    for kind in kinds:
+        unit=prefix+kind+'.service'
+        observer=unit_props(unit)
+        need(observer.get('LoadState')=='loaded'
+             and observer.get('ActiveState')=='active'
+             and int(observer.get('MainPID','0'))>0
+             and observer.get('FragmentPath')==str(directory/unit),
+             bot+' '+kind+' observer not active or identity mismatch')
+
+
 def preflight(args):
     stage=args.stage.resolve(strict=True)
     need(stage.is_dir() and not args.stage.is_symlink(),'Unsafe staging directory')
@@ -130,7 +148,8 @@ def preflight(args):
             need(target.is_file() and not target.is_symlink(),'Missing stage member '+item)
             need(bytes_digest(target)==hashlib.sha256(archive.read(item)).hexdigest(),
                  'Stage differs from candidate ZIP: '+item)
-    print('PACKAGE PASS:',ns.get('RELEASE_VERSION'),'engine',engine,'ZIP',args.sha256)
+    bundle=jfile(stage/'okx_source_bundle.json')
+    print('PACKAGE PASS:',bundle.get('release_version'),'engine',engine,'ZIP',args.sha256)
     names=list(dict.fromkeys(args.bot))
     need(bool(names),'Choose at least one bot for preflight')
     for bot in names:
@@ -161,9 +180,7 @@ def preflight(args):
         try: age=time.time()-float(heartbeat.get('last',0))
         except (ValueError,TypeError) as exc:raise Unsafe(bot+' heartbeat unavailable') from exc
         need(-5<=age<=75,bot+' heartbeat stale or clock inconsistent')
-        for kind in ('execution','burst'):
-            observer=unit_props('observer-okx-grid-'+bot+'-'+kind+'.service')
-            need(observer.get('ActiveState')=='active',bot+' '+kind+' observer not active')
+        observer_preflight(bot)
         print('BOT PREFLIGHT PASS:',bot,'engine',version,'PID',u['MainPID'],
               'heartbeat_seconds',round(age,1),'intent_check','clean')
     for key,path in QUOTAS.items():
